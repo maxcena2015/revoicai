@@ -1,0 +1,87 @@
+{
+    "name": "maxcena2015/revoicai",
+    "type": "project",
+    "description": "AI listing generator for Amazon sellers: bulk product listings from Excel via the OpenAI API (Laravel + Inertia/Vue). Built for revoic.ai, 2023-2024.",
+    "keywords": [
+        "laravel",
+        "openai",
+        "amazon",
+        "listings",
+        "inertia"
+    ],
+    "require": {
+        "php": "^8.1",
+        "guzzlehttp/guzzle": "^7.2",
+        "inertiajs/inertia-laravel": "^0.6.8",
+        "jlevers/selling-partner-api": "^5.10",
+        "lab404/laravel-impersonate": "^1.7",
+        "laravel/framework": "^10.10",
+        "laravel/jetstream": "^3.2",
+        "laravel/sanctum": "^3.2",
+        "laravel/telescope": "^4.14",
+        "laravel/tinker": "^2.8",
+        "maatwebsite/excel": "^3.1",
+        "openai-php/client": "^0.6.2",
+        "openai-php/laravel": "^0.6.0",
+        "tightenco/ziggy": "^1.0",
+        "voku/stop-words": "^2.0"
+    },
+    "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.8",
+        "doctrine/dbal": "^3.7",
+        "fakerphp/faker": "^1.9.1",
+        "laravel/pint": "^1.0",
+        "laravel/sail": "^1.18",
+        "mockery/mockery": "^1.4.4",
+        "nunomaduro/collision": "^7.0",
+        "phpunit/phpunit": "^10.1",
+        "spatie/laravel-ignition": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "app/Domain/Utils/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "homepage": "https://github.com/maxcena2015/revoicai"
+}
