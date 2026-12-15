@@ -107,3 +107,7 @@ The tests use SQLite in memory and `OpenAI::fake()`; nothing calls external serv
 - `CreditsAndLimitsTest`: credit checks and withdrawal, free-listing limits.
 - `JobItemProcessingTest`: one item end to end with a faked OpenAI response, the request schema, idempotent re-runs, retries, credit refunds for a whole job.
 - `DemoModeTest` (the demo seeder runs the real pipeline), `AdminChatGPTPlaygroundTest`, `ListingAssignmentTest`, `AmazonClientRedactTest`.
+
+## What I'd do differently now
+
+- **Move away from static facades.** Every domain service and repository is registered as a singleton under a string key and reached through its own facade (`JobService::create()`, `ChatGPT::body()`, `OutputFieldService::formatJobListingData()`), about 40 facades in total. It reads nicely, but dependencies are hidden: a class can call any service from anywhere, nothing in its constructor shows what it relies on, and IDEs and static analysis see only `__callStatic`. Today I'd inject services through constructors, typed against small interfaces where a second implementation is realistic (OpenAI, Amazon SP-API), and let the container resolve them. Tests would then pass fakes in directly instead of swapping facade roots, and the coupling between modules would be visible in the code.
